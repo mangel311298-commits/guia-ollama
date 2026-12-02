@@ -28,9 +28,9 @@ theme:
 nav:
   - Inicio: index.md
   - Introducción: introduccion.md
-  - Instalación / Requisitos: instalacion-requisitos.md
-  - Uso / Funcionamiento: uso-funcionamiento.md
-  - Conclusiones o mejoras futuras: conclusiones.md
+  - Requisitos e instalación: instalacion-requisitos.md
+  - Funcionamiento: uso-funcionamiento.md
+  - Conclusiones y valoración del proyecto: conclusiones.md
 
 
 extra_css:
