@@ -127,14 +127,20 @@ cd /d F:\IA_PORTABLE\ollama\bin
 
 ### 2. Preparacion de Open WebUI
 
-1. Abrimos la siguiente ruta `\webui\python\` con la terminal para instalar directamente Open WebUI en el USB. Una vez abierta, ejecutamos el siguiente comando  `\python.exe -m pip install open-webui`
+* Abrimos la ruta `\webui\python\` en la terminal (PowerShell o CMD) para instalar Open WebUI directamente dentro del entorno portable del USB. Una vez dentro, ejecutamos el siguiente comando:
+   
+   `.\python.exe -m pip install open-webui`
 
-img
+   ![inst_openwebui](img/opènwebui_install.png)
 
-!!! info "hjgjhghjgjhg"
-    <p style="text-align: justify;">hjhghjghjgjhjhhjjhgjhg</p>
+* Compatibilidad con Windows: Antes de arrancar la interfaz por primera vez, tenemos que aplicar un pequeño ajuste en el código del paquete instalado en el USB. Esto lo hacemos para evitar que busque una ruta exclusiva de Linux (/tmp)
+    
 
-1. Preparamos el .bat de arranque para WebUI, esto nos permitira arrancar la interfaz y abrir el navegador automáticamente en el equipo al que nos conectemos:
+!!! info "Corrección:"
+    1. <p style="text-align: justify;">Abrimos con el bloc de notas el archivo `\webui\python\Lib\site-packages\open_webui\utils\machines\managed.py` </p>
+    2. Localizamos la línea 48 y eliminamos: `dir='/tmp'`. Ahora utilizará la carpeta nativa de Windows.
+
+* Preparamos el .bat de arranque para WebUI, esto nos permitira arrancar la interfaz y abrir el navegador automáticamente en el equipo al que nos conectemos:
 
 ```text
 @echo off
@@ -154,16 +160,26 @@ start "" cmd /c "timeout /t 5 >nul && start http://localhost:8080"
 "%~dp0webui\python\Scripts\open-webui.exe" serve --port 8080
 pause
 ```
+![bat_openwebui](img/bat_webui.png)
 
 ## 4. Como ejecutarlo en cualquier equipo
 
-1. En primer lugar iniciamos el .bat de para iniciar Ollama
-   img
-   img
+Una vez completada la instalación en el pendrive, el entorno es 100 % autónomo. Para utilizarlo en cualquier ordenador Windows basta con seguir estos dos pasos en orden:
 
-2. Seguidamente iniciamos el .bat de Open WebUI, una vez que cargue se nos abrirá el navegador automáticamente en `http://localhost:8080`
- img
- img
+* En primer lugar iniciamos el .bat de para iniciar Ollama, este es el motor de la IA 
+  
+![consola_ollama](img/consola_ollama_p4.png)
+
+Se abrirá una consola que levanta la API local en segundo plano, tenemos que mantenerla abierta todo el tiempo que estemos usandola.
+  
+
+* Seguidamente iniciamos el .bat de Open WebUI, una vez que cargue se nos abrirá el navegador automáticamente en `http://localhost:8080`
+   
+ ![consola_openwebui](img/consola_owp4.png)
+
+* Por último ya tenemos la interfaz con nuestro modelo de IA completamente funcionando.
+   
+ ![navegador](img/interfaz_web.jpeg)
 
 
 
