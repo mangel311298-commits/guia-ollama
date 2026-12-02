@@ -26,11 +26,12 @@ theme:
     - toc.follow          
 
 nav:
+
   - Inicio: index.md
-  - Introducción: introduccion.md
-  - Requisitos e instalación: instalacion-requisitos.md
-  - Funcionamiento: uso-funcionamiento.md
-  - Conclusiones y valoración del proyecto: conclusiones.md
+  - Introduccion: introduccion.md
+  - Instalacion y requisitos: instalacion-requisitos.md
+  - Uso y funcionamiento: uso-funcionamiento.md
+  - Conclusiones: conclusiones.md
 
 
 extra_css:
