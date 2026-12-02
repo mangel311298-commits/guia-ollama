@@ -1,0 +1,1135 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guía práctica para instalar y ejecutar modelos de IA en local">
+      
+      
+        <meta name="author" content="Miguel y Héctor">
+      
+      
+      
+        <link rel="prev" href="../introduccion/">
+      
+      
+        <link rel="next" href="../uso-funcionamiento/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Instalación / Requisitos - Despliegue Local de LLMs con Ollama y Open WebUI</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#instalacion-y-requisitos" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Despliegue Local de LLMs con Ollama y Open WebUI" class="md-header__button md-logo" aria-label="Despliegue Local de LLMs con Ollama y Open WebUI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Despliegue Local de LLMs con Ollama y Open WebUI
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Instalación / Requisitos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../introduccion/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Introducción
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Instalación / Requisitos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../uso-funcionamiento/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Uso / Funcionamiento
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../conclusiones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Conclusiones o mejoras futuras
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Despliegue Local de LLMs con Ollama y Open WebUI" class="md-nav__button md-logo" aria-label="Despliegue Local de LLMs con Ollama y Open WebUI" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Despliegue Local de LLMs con Ollama y Open WebUI
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación / Requisitos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación / Requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-requisitos-de-hardware-y-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Requisitos de Hardware y Software
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Requisitos de Hardware y Software">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabla-de-requisitos-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabla de Requisitos del Sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-de-ram-segun-el-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos de RAM según el Modelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-estructura-de-carpetas-en-el-usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Estructura de Carpetas en el USB
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-preparacion-de-ollama-portable-en-el-usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Preparación de Ollama Portable en el USB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1. Preparación de Ollama Portable en el USB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparamos-el-script-de-arranque-de-ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparamos el Script de arranque de Ollama:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consola-ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consola Ollama:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#descargamos-un-modelo-de-ia-ligero-llama323b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descargamos un modelo de IA ligero (llama3.2:3b)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-preparacion-del-despliegue-portable-de-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Preparación del despliegue portable de Open WebUI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2. Preparación del despliegue portable de Open WebUI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-preparacion-de-python-en-el-usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Preparación de Python en el USB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-preparacion-de-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Preparacion de Open WebUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-como-ejecutarlo-en-cualquier-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Como ejecutarlo en cualquier equipo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uso-funcionamiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso / Funcionamiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conclusiones o mejoras futuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-requisitos-de-hardware-y-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Requisitos de Hardware y Software
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Requisitos de Hardware y Software">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tabla-de-requisitos-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabla de Requisitos del Sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-de-ram-segun-el-modelo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos de RAM según el Modelo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-estructura-de-carpetas-en-el-usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Estructura de Carpetas en el USB
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-preparacion-de-ollama-portable-en-el-usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Preparación de Ollama Portable en el USB
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1. Preparación de Ollama Portable en el USB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparamos-el-script-de-arranque-de-ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparamos el Script de arranque de Ollama:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consola-ollama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consola Ollama:
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#descargamos-un-modelo-de-ia-ligero-llama323b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descargamos un modelo de IA ligero (llama3.2:3b)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-preparacion-del-despliegue-portable-de-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Preparación del despliegue portable de Open WebUI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2. Preparación del despliegue portable de Open WebUI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-preparacion-de-python-en-el-usb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Preparación de Python en el USB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-preparacion-de-open-webui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Preparacion de Open WebUI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-como-ejecutarlo-en-cualquier-equipo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Como ejecutarlo en cualquier equipo
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="instalacion-y-requisitos">Instalación y Requisitos<a class="headerlink" href="#instalacion-y-requisitos" title="Permanent link">&para;</a></h1>
+<hr />
+<p style="text-align: justify;">Esta guía detalla el montaje paso a paso de un entorno de inteligencia artificial 100 % portable en una unidad USB, sin necesidad de instalar programas ni Docker en el ordenador anfitrión. Todo el sistema (motor de modelos e interfaz gráfica) se ejecuta directamente desde la memoria externa.</p style="text-align: justify;">
+
+<p style="text-align: justify;">Para lograr un montaje 100 % portable en el USB sin depender de Docker en el equipo anfitrión, la solución consiste en llevar tanto Ollama (en versión .zip portable) como Open WebUI dentro de un entorno virtual aislado de Python (o Python embebido) guardado en la propia unidad USB. </p style="text-align: justify;">
+
+<hr />
+<h2 id="1-requisitos-de-hardware-y-software">1. Requisitos de Hardware y Software<a class="headerlink" href="#1-requisitos-de-hardware-y-software" title="Permanent link">&para;</a></h2>
+<hr />
+<p style="text-align: justify;">Antes de comenzar con el montaje, nos aseguraremos de que tanto la unidad USB como el equipo donde vayamos a conectarlo cumple con las condiciones de rendimiento recomendadas.</p style="text-align: justify;">
+
+<h3 id="tabla-de-requisitos-del-sistema">Tabla de Requisitos del Sistema<a class="headerlink" href="#tabla-de-requisitos-del-sistema" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Componente</th>
+<th style="text-align: left;">Especificación Mínima</th>
+<th style="text-align: left;">Especificación Recomendada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Sistema Operativo (Anfitrión)</strong></td>
+<td style="text-align: left;">Windows 10 (64 bits, versión 1903 o superior)</td>
+<td style="text-align: left;">Windows 11 (64 bits) actualizado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unidad USB</strong></td>
+<td style="text-align: left;">Pendrive USB 3.0 de 32 GB</td>
+<td style="text-align: left;">SSD externo USB 3.2 Gen 2 de 64 GB o más</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Velocidad de Lectura USB</strong></td>
+<td style="text-align: left;">100 MB/s</td>
+<td style="text-align: left;">&gt; 400 MB/s (para carga rápida de modelos)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Software en el PC Anfitrión</strong></td>
+<td style="text-align: left;">Ninguno (si se usa Python embebido en el USB)</td>
+<td style="text-align: left;">Navegador web moderno (Chrome, Edge, Firefox)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="requisitos-de-ram-segun-el-modelo">Requisitos de RAM según el Modelo<a class="headerlink" href="#requisitos-de-ram-segun-el-modelo" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tamaño del Modelo</th>
+<th style="text-align: left;">Ejemplos</th>
+<th style="text-align: left;">RAM del Sistema (solo CPU)</th>
+<th style="text-align: left;">VRAM Dedicada (GPU)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Pequeño (3B)</strong></td>
+<td style="text-align: left;"><code>llama3.2:3b</code>, <code>phi3:mini</code></td>
+<td style="text-align: left;">Mínimo 8 GB RAM</td>
+<td style="text-align: left;">4 GB VRAM</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mediano (7B - 8B)</strong></td>
+<td style="text-align: left;"><code>llama3.1:8b</code>, <code>mistral:7b</code></td>
+<td style="text-align: left;">Mínimo 16 GB RAM</td>
+<td style="text-align: left;">6 GB - 8 GB VRAM</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Grande (14B+)</strong></td>
+<td style="text-align: left;"><code>qwen2.5:14b</code>, <code>gemma2:27b</code></td>
+<td style="text-align: left;">Mínimo 32 GB RAM</td>
+<td style="text-align: left;">12 GB - 16 GB VRAM</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-estructura-de-carpetas-en-el-usb">2. Estructura de Carpetas en el USB<a class="headerlink" href="#2-estructura-de-carpetas-en-el-usb" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Unidad de USB (F:)
+└── IA_PORTABLE/          &lt;-- Carpeta raíz del proyecto
+    ├── ollama/           &lt;-- Motor de inteligencia artificial
+    │   ├── bin/          &lt;-- Ejecutable de Ollama
+    │   └── models/       &lt;-- Modelos descargados
+    └── webui/            &lt;-- Interfaz web
+        ├── data/         &lt;-- Historial de chats y usuarios
+        └── python/       &lt;-- Entorno portable de Python
+</code></pre></div>
+<h2 id="31-preparacion-de-ollama-portable-en-el-usb">3.1. Preparación de Ollama Portable en el USB<a class="headerlink" href="#31-preparacion-de-ollama-portable-en-el-usb" title="Permanent link">&para;</a></h2>
+<p style="text-align: justify;">En lugar de utilizar el instalador OllamaSetup.exe, utilizaremos el paquete comprimido oficial:</p style="text-align: justify;">
+<hr />
+<p style="text-align: justify;">Primeros pasos:</p style="text-align: justify;">
+
+<ol>
+<li>Accedemos al repositorio oficial de Ollama en Github (github.com/ollama/ollama/releases).
+<img alt="repo_github" src="../img/paso1_ollama.png" /></li>
+<li>Descargamos el archivo "ollama-windows-amd64.zip"
+<img alt="Versión de Ollama a descargar" src="../img/version_ollama_descargar.png" /></li>
+<li>Descomprimimos todos los archivos en E:\IA-Portable\ollama\bin\ 
+<img alt="descomprimir" src="../img/paso3_desc_archivo.png" />   </li>
+</ol>
+<h3 id="preparamos-el-script-de-arranque-de-ollama">Preparamos el Script de arranque de Ollama:<a class="headerlink" href="#preparamos-el-script-de-arranque-de-ollama" title="Permanent link">&para;</a></h3>
+<p style="text-align: justify;">Creamos un archivo de texto .bat en la siguiente ruta: E:\IA-Portable\iniciar-ollama.bat. Una vez creado, añadimos al archivo el Script de activación:</p style="text-align: justify;">
+
+<div class="highlight"><pre><span></span><code>@echo off
+title Servidor Ollama Portable
+echo Iniciando motor de modelos Ollama desde el USB...
+
+:: Redirige la carpeta de modelos al interior del USB
+set OLLAMA_MODELS=%~dp0ollama\models
+
+:: Permite conexiones locales desde la interfaz web
+set OLLAMA_HOST=127.0.0.1:11434
+
+:: Ejecuta el servidor portable
+"%~dp0ollama\bin\ollama.exe" serve
+pause
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Explicación del Script: ¿Qué hace la línea <code>set OLLAMA_MODELS=%~dp0ollama\models</code>?</p>
+<p><p style="text-align: justify;">La variable <code>%~dp0</code> obtiene automáticamente la ruta exacta de donde está guardado el archivo <code>.bat</code>. Por lo tanto, gracias a esto podemos conectar el USB a cualquier equipo y aunque le asigne a nuestro USB otra letra distinta (F:, G: ...), Ollama seguirá guardando y leyendo los modelos dentro de la memoria USB sin tocar el disco local del equipo.</p></p>
+</div>
+<h3 id="consola-ollama">Consola Ollama:<a class="headerlink" href="#consola-ollama" title="Permanent link">&para;</a></h3>
+<p style="text-align: justify;">Una vez ya hemos completado los pasos, tendremos acceso a la consola de Ollama:</p style="text-align: justify;">
+<p><img alt="Versión de Ollama a descargar" src="../img/consola_ollama.png" /></p>
+<div class="admonition info">
+<p class="admonition-title">Información de la consola que nos confirma:</p>
+<ol>
+<li>Ruta portable activa: OLLAMA_MODELS:F:\IA_PORTABLE\ollama\models</li>
+<li>Servidor escuchando : 127.0.0.1:11434 (version 0.40.18)</li>
+<li>Hardware detectado: Hareconocido los 15.4 Gb de memoria RAM del sistema y una gráfica integrada.</li>
+</ol>
+</div>
+<h3 id="descargamos-un-modelo-de-ia-ligero-llama323b">Descargamos un modelo de IA ligero (llama3.2:3b)<a class="headerlink" href="#descargamos-un-modelo-de-ia-ligero-llama323b" title="Permanent link">&para;</a></h3>
+<p>Con el servidor <code>iniciar-ollama.bat</code> abierto en segundo plano, abrimos una nueva ventana de terminal, situandonos en la carpeta <code>bin</code> del USB y descargamos el modelo ligero <code>llama3.2:3b</code>:</p>
+<p><div class="highlight"><pre><span></span><code><span class="k">cd</span> /d F:\IA_PORTABLE\ollama\bin
+.\ollama.exe pull llama3.2:3b
+</code></pre></div>
+<img alt="imagen_ligera" src="../img/modelo_ligero.png" />  </p>
+<h2 id="32-preparacion-del-despliegue-portable-de-open-webui">3.2. Preparación del despliegue portable de Open WebUI<a class="headerlink" href="#32-preparacion-del-despliegue-portable-de-open-webui" title="Permanent link">&para;</a></h2>
+<p style="text-align: justify;">Para poder utilizar Ollama en cada equipo al que lo conectemos de manera sencilla, utilizaremos Open WebUI mediante una distribución portable de Python 3.11 alojada en el propio USB:</p style="text-align: justify;">
+
+<p style="text-align: justify;">Paso a paso:</p style="text-align: justify;">
+
+<h3 id="1-preparacion-de-python-en-el-usb">1. Preparación de Python en el USB<a class="headerlink" href="#1-preparacion-de-python-en-el-usb" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Descargamos Python desde: python.org/downloads/windows/. Buscamos la version 3.12, es la más estable probada con Open WebUI.</p>
+<p><img alt="version_python" src="../img/version_python.png" /></p>
+</li>
+<li>
+<p>Descomprimimos todo el contenido del .zip que hemos descargado en la ruta: <code>\webui\python\</code></p>
+</li>
+<li>
+<p>Abrimos el archivo python314._pth con el bloc de notas, borramos la almohadilla de la última línea (<code>#import site</code> -&gt; <code>import site</code>) y guardamos los cambios.</p>
+<p><img alt="bloc_notas_py" src="../img/edit_archivo_py.png" /></p>
+</li>
+<li>
+<p>Descargamos el archivo get-pip.py desde el siguiente enlace: https://bootstrap.pypa.io/get-pip.py. Esto nos va a permitir que la IA sea portable 100%.</p>
+</li>
+<li>
+<p>Por último, ejecutamos el siguiente comando en la terminal <code>.\python.exe get-pip.py</code> para preparar el entorno portable:</p>
+<p><img alt="activacion_py" src="../img/comando_py.png" /></p>
+</li>
+</ol>
+<h3 id="2-preparacion-de-open-webui">2. Preparacion de Open WebUI<a class="headerlink" href="#2-preparacion-de-open-webui" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Abrimos la ruta <code>\webui\python\</code> en la terminal (PowerShell o CMD) para instalar Open WebUI directamente dentro del entorno portable del USB. Una vez dentro, ejecutamos el siguiente comando:</li>
+</ul>
+<p><code>.\python.exe -m pip install open-webui</code></p>
+<p><img alt="inst_openwebui" src="../img/op%C3%A8nwebui_install.png" /></p>
+<ul>
+<li>Compatibilidad con Windows: Antes de arrancar la interfaz por primera vez, tenemos que aplicar un pequeño ajuste en el código del paquete instalado en el USB. Esto lo hacemos para evitar que busque una ruta exclusiva de Linux (/tmp)</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Corrección:</p>
+<ol>
+<li><p style="text-align: justify;">Abrimos con el bloc de notas el archivo <code>\webui\python\Lib\site-packages\open_webui\utils\machines\managed.py</code> </p></li>
+<li>Localizamos la línea 48 y eliminamos: <code>dir='/tmp'</code>. Ahora utilizará la carpeta nativa de Windows.</li>
+</ol>
+</div>
+<ul>
+<li>Preparamos el .bat de arranque para WebUI, esto nos permitira arrancar la interfaz y abrir el navegador automáticamente en el equipo al que nos conectemos:</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>@echo off
+title Interfaz Open WebUI Portable
+echo Cargando interfaz web en el navegador...
+
+:: Guarda los chats, usuarios y ajustes dentro del USB
+set DATA_DIR=%~dp0webui\data
+
+:: Conecta con el servidor Ollama portable
+set OLLAMA_BASE_URL=[http://127.0.0.1:11434](http://127.0.0.1:11434)
+
+:: Abre el navegador del equipo anfitrión tras 5 segundos
+start "" cmd /c "timeout /t 5 &gt;nul &amp;&amp; start http://localhost:8080"
+
+:: Inicia Open WebUI desde el Python del USB en el puerto 8080
+"%~dp0webui\python\Scripts\open-webui.exe" serve --port 8080
+pause
+</code></pre></div>
+<img alt="bat_openwebui" src="../img/bat_webui.png" /></p>
+<h2 id="4-como-ejecutarlo-en-cualquier-equipo">4. Como ejecutarlo en cualquier equipo<a class="headerlink" href="#4-como-ejecutarlo-en-cualquier-equipo" title="Permanent link">&para;</a></h2>
+<p>Una vez completada la instalación en el pendrive, el entorno es 100 % autónomo. Para utilizarlo en cualquier ordenador Windows basta con seguir estos dos pasos en orden:</p>
+<ul>
+<li>En primer lugar iniciamos el .bat de para iniciar Ollama, este es el motor de la IA </li>
+</ul>
+<p><img alt="consola_ollama" src="../img/consola_ollama_p4.png" /></p>
+<p>Se abrirá una consola que levanta la API local en segundo plano, tenemos que mantenerla abierta todo el tiempo que estemos usandola.</p>
+<ul>
+<li>Seguidamente iniciamos el .bat de Open WebUI, una vez que cargue se nos abrirá el navegador automáticamente en <code>http://localhost:8080</code></li>
+</ul>
+<p><img alt="consola_openwebui" src="../img/consola_owp4.png" /></p>
+<ul>
+<li>Por último ya tenemos la interfaz con nuestro modelo de IA completamente funcionando.</li>
+</ul>
+<p><img alt="navegador" src="../img/interfaz_web.jpeg" /></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.instant", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
